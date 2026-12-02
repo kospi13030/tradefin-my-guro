@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한빛식당 밥 예보</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root { --bg:#f5f6f8; --card:#ffffff; --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+        --accent:#0f6e8c; --warn:#c2410c; }
+* { box-sizing:border-box; }
+html,body { margin:0; background:var(--bg); color:var(--ink); }
+body { font-family:'Noto Sans KR',sans-serif; font-size:16px; line-height:1.6;
+        word-break:keep-all; overflow-wrap:anywhere; }
+.wrap { max-width:1040px; margin:0 auto; padding:24px 16px 48px; }
+header h1 { font-size:28px; margin:0 0 4px; }
+header p { margin:0; color:var(--sub); font-size:15px; }
+section { margin-top:32px; }
+section > h2 { font-size:21px; margin:0 0 4px; }
+section > .lead { margin:0 0 16px; color:var(--sub); font-size:15px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+.card .top { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; }
+.card .no { font-size:14px; color:var(--sub); }
+.card .memo { font-weight:700; margin:2px 0 12px; }
+.badge { flex:none; font-size:14px; font-weight:700; padding:2px 10px; border-radius:999px; color:#fff; }
+.b-맞음 { background:var(--accent); } .b-반만 { background:#6b7280; } .b-틀림 { background:var(--warn); }
+.b-메모에없음 { background:#fff; color:var(--ink); border:1px solid var(--ink); }
+.nums { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:10px; }
+.nums div { min-width:0; }
+.nums b { font-size:24px; }
+.nums span { display:block; font-size:14px; color:var(--sub); }
+.bar { display:grid; grid-template-columns:5.5em 1fr 3em; align-items:center; gap:8px; font-size:14px; margin:4px 0; }
+.bar .track { background:#eef0f3; height:12px; border-radius:6px; overflow:hidden; }
+.bar .fill { height:100%; background:#9ca3af; }
+.bar.hl .fill { background:var(--accent); }
+.bar .v { text-align:right; font-variant-numeric:tabular-nums; }
+.note { font-size:14px; color:var(--sub); margin-top:8px; }
+.card.extra { border-style:dashed; }
+</style></head>
+<body><div class="wrap">
+<header><h1>한빛식당 밥 예보</h1><p>(가상) 한빛정밀(주) 본사 구내식당 · 기록 2025-10-01 – 2026-10-15 · 만든 사람 총무팀 최 대리(가상)</p></header>
+<section id="beliefs"><h2>영양사님 감 검증</h2><p class="lead">출근 100명당 식수로 견줌(식수 ÷ 출근예정 × 100). 행사 없고 월급날 아닌 날 205일 기준. 100명당 2명 이상 차이 나면 '차이 있음'.</p><div class="grid"><article class="card"><div class="top"><div><div class="no">믿음 1</div><div class="memo">비 오는 날엔 다들 구내식당으로 와요. 우산 쓰고 나가기 귀찮거든요.</div></div><span class="badge b-맞음">맞음</span></div><div class="nums"><div><b>73.4</b><span>비 오는 날 · 50일</span></div><div><b>65.3</b><span>맑은 날 · 94일</span></div></div><div class="bar hl"><span>비 오는 날</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">73.4</span></div><div class="bar"><span>맑은 날</span><div class="track"><div class="fill" style="width:89.0%"></div></div><span class="v">65.3</span></div><div class="note">믿음 쪽으로 +8.1명</div></article><article class="card"><div class="top"><div><div class="no">믿음 2</div><div class="memo">금요일 점심은 썰렁해요. 다들 밖에서 맛있는 거 먹고 싶어 하죠.</div></div><span class="badge b-맞음">맞음</span></div><div class="nums"><div><b>60.0</b><span>금요일 · 38일</span></div><div><b>69.6</b><span>월–목 · 167일</span></div></div><div class="bar hl"><span>금요일</span><div class="track"><div class="fill" style="width:86.2%"></div></div><span class="v">60.0</span></div><div class="bar"><span>월–목</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">69.6</span></div><div class="note">믿음 쪽으로 +9.6명</div></article><article class="card"><div class="top"><div><div class="no">믿음 3</div><div class="memo">돈가스 데이가 최고 인기예요. 돈가스 나오는 날은 무조건 넉넉히!</div></div><span class="badge b-반만">반만</span></div><div class="nums"><div><b>72.1</b><span>돈가스 (2등)</span></div><div><b>72.3</b><span>카레 (1등)</span></div></div><div class="bar"><span>카레</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">72.3</span></div><div class="bar hl"><span>돈가스</span><div class="track"><div class="fill" style="width:99.7%"></div></div><span class="v">72.1</span></div><div class="bar"><span>치킨마요</span><div class="track"><div class="fill" style="width:98.3%"></div></div><span class="v">71.1</span></div><div class="bar"><span>제육볶음</span><div class="track"><div class="fill" style="width:96.3%"></div></div><span class="v">69.6</span></div><div class="bar"><span>김치찌개</span><div class="track"><div class="fill" style="width:95.0%"></div></div><span class="v">68.7</span></div><div class="bar"><span>비빔밥</span><div class="track"><div class="fill" style="width:93.6%"></div></div><span class="v">67.7</span></div><div class="bar"><span>짜장</span><div class="track"><div class="fill" style="width:93.2%"></div></div><span class="v">67.4</span></div><div class="bar"><span>국수</span><div class="track"><div class="fill" style="width:91.4%"></div></div><span class="v">66.1</span></div><div class="bar"><span>생선구이</span><div class="track"><div class="fill" style="width:87.6%"></div></div><span class="v">63.3</span></div><div class="bar"><span>샐러드</span><div class="track"><div class="fill" style="width:76.1%"></div></div><span class="v">55.0</span></div><div class="note">1등은 카레 — 돈가스는 2등, 1등보다 0.2명 적음</div></article><article class="card"><div class="top"><div><div class="no">믿음 4</div><div class="memo">여름에 더우면 덜 와요. 다들 시원한 냉면집으로 가는 것 같아요.</div></div><span class="badge b-틀림">틀림</span></div><div class="nums"><div><b>72.8</b><span>31도 이상 · 20일</span></div><div><b>70.1</b><span>25–31도 · 44일</span></div></div><div class="bar hl"><span>31도 이상</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">72.8</span></div><div class="bar"><span>25–31도</span><div class="track"><div class="fill" style="width:96.3%"></div></div><span class="v">70.1</span></div><div class="note">믿음 쪽으로 -2.8명 · 31도 이상인 날 20일</div></article><article class="card"><div class="top"><div><div class="no">믿음 5</div><div class="memo">월요일엔 입맛이 없어서 적게 와요. 주말 지나고 다들 기운이 없잖아요.</div></div><span class="badge b-틀림">틀림</span></div><div class="nums"><div><b>71.7</b><span>월요일 · 41일</span></div><div><b>68.9</b><span>화–목 · 126일</span></div></div><div class="bar hl"><span>월요일</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">71.7</span></div><div class="bar"><span>화–목</span><div class="track"><div class="fill" style="width:96.1%"></div></div><span class="v">68.9</span></div><div class="note">믿음 쪽으로 -2.8명</div></article><article class="card extra"><div class="top"><div><div class="no">메모에 없던 규칙</div><div class="memo">메모에 없던 규칙 — 월급날</div></div><span class="badge b-메모에없음">메모에 없음</span></div><div class="nums"><div><b>56.4</b><span>월급날 · 12일</span></div><div><b>67.8</b><span>보통 날 · 205일</span></div></div><div class="bar hl"><span>월급날</span><div class="track"><div class="fill" style="width:83.2%"></div></div><span class="v">56.4</span></div><div class="bar"><span>보통 날</span><div class="track"><div class="fill" style="width:100.0%"></div></div><span class="v">67.8</span></div><div class="note">월급날이 보통 날보다 적음 — 차이 있음</div></article></div></section>
+</div>
+<script type="application/json" id="page-data">{"beliefs": {"base_days": 205, "cards": [{"badge": "맞음", "bars": [{"label": "비 오는 날", "n": 50, "value": 73.4}, {"label": "맑은 날", "n": 94, "value": 65.3}], "diff": 8.1, "extra": "", "memo": "비 오는 날엔 다들 구내식당으로 와요. 우산 쓰고 나가기 귀찮거든요.", "no": 1}, {"badge": "맞음", "bars": [{"label": "금요일", "n": 38, "value": 60.0}, {"label": "월–목", "n": 167, "value": 69.6}], "diff": 9.6, "extra": "", "memo": "금요일 점심은 썰렁해요. 다들 밖에서 맛있는 거 먹고 싶어 하죠.", "no": 2}, {"badge": "반만", "bars": [{"hl": false, "label": "카레", "n": 21, "value": 72.3}, {"hl": true, "label": "돈가스", "n": 19, "value": 72.1}, {"hl": false, "label": "치킨마요", "n": 23, "value": 71.1}, {"hl": false, "label": "제육볶음", "n": 18, "value": 69.6}, {"hl": false, "label": "김치찌개", "n": 24, "value": 68.7}, {"hl": false, "label": "비빔밥", "n": 21, "value": 67.7}, {"hl": false, "label": "짜장", "n": 26, "value": 67.4}, {"hl": false, "label": "국수", "n": 24, "value": 66.1}, {"hl": false, "label": "생선구이", "n": 15, "value": 63.3}, {"hl": false, "label": "샐러드", "n": 14, "value": 55.0}], "compare": {"돈가스": 72.1, "카레": 72.3}, "diff": -0.2, "extra": "", "memo": "돈가스 데이가 최고 인기예요. 돈가스 나오는 날은 무조건 넉넉히!", "no": 3, "rank": 2, "top": "카레"}, {"badge": "틀림", "bars": [{"label": "31도 이상", "n": 20, "value": 72.8}, {"label": "25–31도", "n": 44, "value": 70.1}], "diff": -2.8, "extra": "31도 이상인 날 20일", "memo": "여름에 더우면 덜 와요. 다들 시원한 냉면집으로 가는 것 같아요.", "no": 4}, {"badge": "틀림", "bars": [{"label": "월요일", "n": 41, "value": 71.7}, {"label": "화–목", "n": 126, "value": 68.9}], "diff": -2.8, "extra": "", "memo": "월요일엔 입맛이 없어서 적게 와요. 주말 지나고 다들 기운이 없잖아요.", "no": 5}, {"badge": "메모에 없음", "bars": [{"label": "월급날", "n": 12, "value": 56.4}, {"label": "보통 날", "n": 205, "value": 67.8}], "diff": -11.5, "extra": "월급날이 보통 날보다 적음 — 차이 있음", "memo": "메모에 없던 규칙 — 월급날", "no": 0}]}}</script>
+</body></html>
