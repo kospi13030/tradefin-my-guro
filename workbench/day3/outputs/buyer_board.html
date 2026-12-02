@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이어 리스크 한눈에</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F3;
+  --surface: #FFFFFF;
+  --border: #E3E0DA;
+  --text: #1C1B19;
+  --text-sub: #5E5A53;
+  --accent: #1D4F73;
+  --on-color: #FFFFFF;
+  --grade-s: #1B7A47;
+  --grade-a: #5A7314;
+  --grade-b: #9A5700;
+  --grade-c: #B3261E;
+  --font: 'Noto Sans KR', sans-serif;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 28px;
+  --fs-2xl: 40px;
+  --lh-body: 1.6;
+  --lh-num: 1.15;
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow: none;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body { font-family: var(--font); font-size: var(--fs-md); line-height: var(--lh-body);
+       word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: var(--sp-8) var(--sp-12) var(--sp-12); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 머리 */
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-4);
+        flex-wrap: wrap; padding-bottom: var(--sp-4); border-bottom: 1px solid var(--border); }
+.head h1 { margin: 0; font-size: var(--fs-xl); line-height: var(--lh-num); font-weight: 700; color: var(--text); }
+.head .date { font-size: var(--fs-sm); color: var(--text-sub); }
+.head .scope { flex-basis: 100%; margin: 0; font-size: var(--fs-sm); color: var(--text-sub); }
+
+section { margin-top: var(--sp-8); }
+h2 { margin: 0 0 var(--sp-4); font-size: var(--fs-lg); line-height: var(--lh-num); font-weight: 700; color: var(--text); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+        box-shadow: var(--shadow); padding: var(--sp-6); min-width: 0; }
+
+/* KPI */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-12); }
+.kpi .lab { font-size: var(--fs-sm); color: var(--text-sub); }
+.kpi .val { display: block; font-size: var(--fs-2xl); line-height: var(--lh-num); font-weight: 700; color: var(--text);
+            margin: var(--sp-2) 0; overflow: hidden; }
+.kpi .desc { font-size: var(--fs-sm); color: var(--text-sub); }
+.kpi.risk .val { color: var(--grade-c); }
+
+/* 등급 분포 + 슬라이더 */
+.bar { display: flex; gap: var(--sp-1); height: var(--sp-8); border-radius: var(--radius-sm); overflow: hidden; }
+.seg { display: flex; align-items: center; padding-left: var(--sp-2); min-width: var(--sp-1);
+       color: var(--on-color); font-size: var(--fs-xs); font-weight: 700; overflow: hidden; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+.chip { display: inline-flex; align-items: center; gap: var(--sp-2); border: 1px solid var(--border);
+        border-radius: var(--radius-sm); padding: var(--sp-1) var(--sp-2); font-size: var(--fs-sm); color: var(--text); }
+.tag { display: inline-block; min-width: var(--sp-6); text-align: center; border-radius: var(--radius-sm);
+       padding: 0 var(--sp-1); font-size: var(--fs-xs); font-weight: 700; color: var(--on-color); line-height: var(--lh-body); }
+.g-S { background: var(--grade-s); } .g-A { background: var(--grade-a); }
+.g-B { background: var(--grade-b); } .g-C { background: var(--grade-c); }
+.line { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--sp-4);
+        margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--border); }
+.line label { font-size: var(--fs-sm); color: var(--text-sub); }
+.line input { width: 100%; accent-color: var(--accent); margin: 0; }
+.line output { font-size: var(--fs-lg); font-weight: 700; color: var(--accent); }
+.delta { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--text-sub); }
+.delta b { color: var(--grade-c); }
+
+/* 위험 상위 10 */
+table { width: 100%; border-collapse: collapse; font-size: var(--fs-md); }
+th { text-align: left; font-size: var(--fs-sm); font-weight: 700; color: var(--text-sub);
+     padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: var(--sp-3); border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th.r, td.r { text-align: right; }
+td.sig { color: var(--text-sub); font-size: var(--fs-sm); }
+.cards { display: none; }
+.bc { border-top: 1px solid var(--border); padding: var(--sp-3) 0; }
+.bc:first-child { border-top: 0; padding-top: 0; }
+.bc .top { display: flex; justify-content: space-between; gap: var(--sp-2); align-items: baseline; }
+.bc .name { font-weight: 700; color: var(--text); }
+.bc .meta { display: flex; justify-content: space-between; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text-sub); flex-wrap: wrap; }
+.bc .sig { font-size: var(--fs-sm); color: var(--text-sub); }
+
+/* 지역별 채권 */
+.reg { display: grid; grid-template-columns: 8em 1fr auto; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; }
+.reg .rn { font-size: var(--fs-sm); color: var(--text); }
+.reg .track { height: var(--sp-4); }
+.reg .tot { height: 100%; background: var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.reg .cpart { height: 100%; background: var(--grade-c); }
+.reg .amt { text-align: right; font-size: var(--fs-sm); color: var(--text); }
+.reg .amt span { display: block; color: var(--text-sub); }
+.legend { display: flex; gap: var(--sp-4); flex-wrap: wrap; font-size: var(--fs-sm); color: var(--text-sub); margin-bottom: var(--sp-2); }
+.legend i { display: inline-block; width: var(--sp-3); height: var(--sp-3); border-radius: var(--radius-sm); vertical-align: middle; margin-right: var(--sp-1); }
+
+footer { margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--border);
+         font-size: var(--fs-xs); color: var(--text-sub); }
+
+@media (max-width: 720px) {
+  .wrap { padding: var(--sp-6) var(--sp-4) var(--sp-8); }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-8); }
+  .card { padding: var(--sp-4); }
+  .kpi .val { font-size: var(--fs-xl); }
+  .line { grid-template-columns: 1fr auto; }
+  .line label { grid-column: 1 / -1; }
+  .tablewrap { display: none; }
+  .cards { display: block; }
+  .reg { grid-template-columns: 1fr auto; }
+  .reg .track { grid-column: 1 / -1; grid-row: 2; }
+}
+</style></head>
+<body><div class="wrap">
+<header class="head">
+  <h1>바이어 리스크 한눈에</h1>
+  <span class="date num">기준일 2026-09-30</span>
+  <p class="scope">(가상) 한빛정밀(주) 바이어 150곳 · 합성 데이터</p>
+</header>
+
+<div class="kpis">
+  <div class="card kpi risk"><div class="lab">위험 바이어</div><span class="val num" id="k-c-n">17곳</span><div class="desc">C등급(위험 선 이상)</div></div>
+  <div class="card kpi"><div class="lab">C등급 채권</div><span class="val num" id="k-c-ar">$1,047,782</span><div class="desc num" id="k-c-share">전체의 24.4%</div></div>
+  <div class="card kpi"><div class="lab">전체 채권</div><span class="val num">$4,290,904</span><div class="desc num">150곳</div></div>
+  <div class="card kpi"><div class="lab">연체 금액</div><span class="val num">$560,191</span><div class="desc num">연체가 있는 곳 26곳</div></div>
+</div>
+
+<section class="card" aria-labelledby="h-grade">
+  <h2 id="h-grade">신호등 등급 분포</h2>
+  <div class="bar" id="gbar" role="img"></div>
+  <div class="chips" id="gchips"></div>
+  <div class="line">
+    <label for="line">위험 선(위험 점수가 이 값 이상이면 C등급)</label>
+    <input type="range" id="line" min="5" max="30" step="1" value="17">
+    <output id="lineOut" class="num" for="line">17%</output>
+  </div>
+  <p class="delta" id="delta"></p>
+</section>
+
+<section aria-labelledby="h-top">
+  <h2 id="h-top">위험 상위 10 — 이번 주 전화할 곳</h2>
+  <div class="card">
+    <div class="tablewrap"><table>
+      <thead><tr><th>바이어</th><th>나라</th><th>등급</th><th class="r">위험 점수</th><th class="r">채권</th><th class="r">연체</th><th>위험 신호</th></tr></thead>
+      <tbody id="top-body"></tbody>
+    </table></div>
+    <div class="cards" id="top-cards"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-reg">
+  <h2 id="h-reg">지역별 채권</h2>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--grade-c)"></i>지금 C등급인 몫</span><span><i style="background:var(--border)"></i>그 밖</span></div>
+    <div id="regions"></div>
+  </div>
+</section>
+
+<footer>(가상) 합성 데이터 · 기준일 2026-09-30 · 위험 점수는 판단을 돕는 값이고 결정은 사람이 합니다</footer>
+</div>
+<script type="application/json" id="board-data">{"rows": [{"buyer_id": "B001", "buyer_name": "Camano Meettechniek B.V.", "country": "네덜란드", "country_code": "NLD", "open_ar_usd": 27052, "overdue_usd": 0, "pd_30d": 0.0089, "pd_bp": 89, "region": "서유럽", "signal_1": "최근 6개월 결제의 80%가 늦음"}, {"buyer_id": "B002", "buyer_name": "Hefei Belum Machinery Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 10070, "overdue_usd": 0, "pd_30d": 0.0045, "pd_bp": 45, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 29%"}, {"buyer_id": "B003", "buyer_name": "PT Delyn Instrumen Nusantara", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.009, "pd_bp": 90, "region": "동남아·남아", "signal_1": "최근 1년 분쟁 비율 29%"}, {"buyer_id": "B004", "buyer_name": "Eldum Automation S.A.E.", "country": "이집트", "country_code": "EGY", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B005", "buyer_name": "Xanolin Distribution Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 346360, "overdue_usd": 19920, "pd_30d": 0.1483, "pd_bp": 1483, "region": "동남아·남아", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B006", "buyer_name": "Zarum Machinery Sdn. Bhd.", "country": "말레이시아", "country_code": "MYS", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0034, "pd_bp": 34, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B007", "buyer_name": "Quineth Handel B.V.", "country": "네덜란드", "country_code": "NLD", "open_ar_usd": 3021, "overdue_usd": 0, "pd_30d": 0.0096, "pd_bp": 96, "region": "서유럽", "signal_1": "최근 6개월 결제의 67%가 늦음"}, {"buyer_id": "B008", "buyer_name": "Uleon Anlagenbau GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 9211, "overdue_usd": 7809, "pd_30d": 0.3707, "pd_bp": 3707, "region": "서유럽", "signal_1": "지급 지연이 늘어나는 중(+31일)"}, {"buyer_id": "B009", "buyer_name": "Suzhou Delaro Supply Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 57457, "overdue_usd": 0, "pd_30d": 0.0048, "pd_bp": 48, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B010", "buyer_name": "Gorion Handel Sp. z o.o.", "country": "폴란드", "country_code": "POL", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "중동부유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B011", "buyer_name": "Fenolin Utilities Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B012", "buyer_name": "PT Varasta Sarana Industri", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B013", "buyer_name": "Tianjin Wenum Manufacturing Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B014", "buyer_name": "Briion Projects Corp.", "country": "미국", "country_code": "USA", "open_ar_usd": 29910, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B015", "buyer_name": "Pelant Automation Co., Ltd.", "country": "대만", "country_code": "TWN", "open_ar_usd": 7680, "overdue_usd": 0, "pd_30d": 0.0044, "pd_bp": 44, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 33%"}, {"buyer_id": "B016", "buyer_name": "Galova Machinery Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0034, "pd_bp": 34, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B017", "buyer_name": "Corasta Instruments S.A.E.", "country": "이집트", "country_code": "EGY", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0076, "pd_bp": 76, "region": "중동·아프리카", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B018", "buyer_name": "Corari Industrie B.V.", "country": "네덜란드", "country_code": "NLD", "open_ar_usd": 2531, "overdue_usd": 0, "pd_30d": 0.004, "pd_bp": 40, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B019", "buyer_name": "Saryn Machinery Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0077, "pd_bp": 77, "region": "북미·중남미", "signal_1": "최근 1년 평균 31일 늦게 지급"}, {"buyer_id": "B020", "buyer_name": "Velida Machinery Est.", "country": "사우디아라비아", "country_code": "SAU", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B021", "buyer_name": "Xiamen Rinant Engineering Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 80211, "overdue_usd": 0, "pd_30d": 0.0044, "pd_bp": 44, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B022", "buyer_name": "PT Kavrendo Instrumen Nusantara", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 72360, "overdue_usd": 4330, "pd_30d": 0.0449, "pd_bp": 449, "region": "동남아·남아", "signal_1": "최근 1년 분쟁 비율 43%"}, {"buyer_id": "B023", "buyer_name": "PT Morora Teknik Indonesia", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 22410, "overdue_usd": 0, "pd_30d": 0.0103, "pd_bp": 103, "region": "동남아·남아", "signal_1": "최근 6개월 결제의 57%가 늦음"}, {"buyer_id": "B024", "buyer_name": "Praum Outlets Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B025", "buyer_name": "Junant Anlagenbau AG", "country": "독일", "country_code": "DEU", "open_ar_usd": 1562, "overdue_usd": 0, "pd_30d": 0.0045, "pd_bp": 45, "region": "서유럽", "signal_1": "최근 1년 분쟁 비율 25%"}, {"buyer_id": "B026", "buyer_name": "Nelova Engineering (Thailand) Co., Ltd.", "country": "태국", "country_code": "THA", "open_ar_usd": 4860, "overdue_usd": 0, "pd_30d": 0.0037, "pd_bp": 37, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B027", "buyer_name": "Ralant Water Services Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B028", "buyer_name": "Davura Kogyo Co., Ltd.", "country": "일본", "country_code": "JPN", "open_ar_usd": 225799, "overdue_usd": 0, "pd_30d": 0.0055, "pd_bp": 55, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 25%"}, {"buyer_id": "B029", "buyer_name": "Dongguan Tarella Engineering Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 88940, "overdue_usd": 0, "pd_30d": 0.0111, "pd_bp": 111, "region": "동아시아", "signal_1": "지급 지연이 늘어나는 중(+19일)"}, {"buyer_id": "B030", "buyer_name": "Calaro Endüstriyel Ölçüm A.Ş.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0111, "pd_bp": 111, "region": "중동부유럽", "signal_1": "최근 6개월 결제의 60%가 늦음"}, {"buyer_id": "B031", "buyer_name": "Kalaro Industrial S.A. de C.V.", "country": "멕시코", "country_code": "MEX", "open_ar_usd": 70120, "overdue_usd": 19200, "pd_30d": 0.6935, "pd_bp": 6935, "region": "북미·중남미", "signal_1": "지급 지연이 늘어나는 중(+29일)"}, {"buyer_id": "B032", "buyer_name": "Nilora Water & Wastewater Authority", "country": "이집트", "country_code": "EGY", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.005, "pd_bp": 50, "region": "중동·아프리카", "signal_1": "최근 1년 분쟁 비율 33%"}, {"buyer_id": "B033", "buyer_name": "Calum Contracting JSC", "country": "베트남", "country_code": "VNM", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B034", "buyer_name": "Helvara Humanitarian Supply Agency", "country": "독일", "country_code": "DEU", "open_ar_usd": 11491, "overdue_usd": 0, "pd_30d": 0.0052, "pd_bp": 52, "region": "서유럽", "signal_1": "최근 1년 분쟁 비율 25%"}, {"buyer_id": "B035", "buyer_name": "Rinella Distribution Co., Ltd.", "country": "대만", "country_code": "TWN", "open_ar_usd": 17800, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B036", "buyer_name": "Quinano Trading JSC", "country": "베트남", "country_code": "VNM", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B037", "buyer_name": "Bexova Industries Est.", "country": "사우디아라비아", "country_code": "SAU", "open_ar_usd": 14770, "overdue_usd": 0, "pd_30d": 0.005, "pd_bp": 50, "region": "중동·아프리카", "signal_1": "최근 1년 분쟁 비율 27%"}, {"buyer_id": "B038", "buyer_name": "Varix Anlagenbau GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B039", "buyer_name": "Zaryn Industries Est.", "country": "사우디아라비아", "country_code": "SAU", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0049, "pd_bp": 49, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B040", "buyer_name": "Loreth Environmental Services Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 49220, "overdue_usd": 0, "pd_30d": 0.0041, "pd_bp": 41, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B041", "buyer_name": "Davant Endüstriyel Ölçüm Ltd. Şti.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 42560, "overdue_usd": 11210, "pd_30d": 0.3284, "pd_bp": 3284, "region": "중동부유럽", "signal_1": "연체 금액 $11,210"}, {"buyer_id": "B042", "buyer_name": "Velix Comércio Ltda.", "country": "브라질", "country_code": "BRA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B043", "buyer_name": "Changzhou Bexum Environmental Services Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 25123, "overdue_usd": 0, "pd_30d": 0.0048, "pd_bp": 48, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 38%"}, {"buyer_id": "B044", "buyer_name": "Quinasta Manufacturing (Thailand) Co., Ltd.", "country": "태국", "country_code": "THA", "open_ar_usd": 13330, "overdue_usd": 13330, "pd_30d": 0.0532, "pd_bp": 532, "region": "동남아·남아", "signal_1": "최근 1년 평균 263일 늦게 지급"}, {"buyer_id": "B045", "buyer_name": "Wenora General Trading FZCO", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0039, "pd_bp": 39, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B046", "buyer_name": "Interagency Water Relief Office", "country": "미국", "country_code": "USA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "북미·중남미", "signal_1": "최근 1년 평균 25일 늦게 지급"}, {"buyer_id": "B047", "buyer_name": "Corost Comercializadora S.A. de C.V.", "country": "멕시코", "country_code": "MEX", "open_ar_usd": 54540, "overdue_usd": 27300, "pd_30d": 0.6739, "pd_bp": 6739, "region": "북미·중남미", "signal_1": "연체 금액 $27,300"}, {"buyer_id": "B048", "buyer_name": "Changzhou Wenant Engineering Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 24530, "overdue_usd": 24530, "pd_30d": 0.7699, "pd_bp": 7699, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 50%"}, {"buyer_id": "B049", "buyer_name": "Lumasta Engineering LLC", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 50700, "overdue_usd": 2820, "pd_30d": 0.0328, "pd_bp": 328, "region": "중동·아프리카", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B050", "buyer_name": "Korolin Instruments LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 70360, "overdue_usd": 0, "pd_30d": 0.0103, "pd_bp": 103, "region": "북미·중남미", "signal_1": "최근 6개월 결제의 79%가 늦음"}, {"buyer_id": "B051", "buyer_name": "Dorora Engineering Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0078, "pd_bp": 78, "region": "북미·중남미", "signal_1": "지급 지연이 늘어나는 중(+13일)"}, {"buyer_id": "B052", "buyer_name": "Mekora Water Infrastructure PMU", "country": "베트남", "country_code": "VNM", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B053", "buyer_name": "Davix Industrietechnik AG", "country": "독일", "country_code": "DEU", "open_ar_usd": 81567, "overdue_usd": 0, "pd_30d": 0.013, "pd_bp": 130, "region": "서유럽", "signal_1": "최근 30일 부정적인 뉴스가 많음"}, {"buyer_id": "B054", "buyer_name": "Waterschap Velmar-Oost", "country": "네덜란드", "country_code": "NLD", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0089, "pd_bp": 89, "region": "서유럽", "signal_1": "최근 1년 분쟁 비율 40%"}, {"buyer_id": "B055", "buyer_name": "Tulvarra Water Services LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0057, "pd_bp": 57, "region": "북미·중남미", "signal_1": "최근 1년 평균 60일 늦게 지급"}, {"buyer_id": "B056", "buyer_name": "Quinari Instruments Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 50380, "overdue_usd": 0, "pd_30d": 0.0106, "pd_bp": 106, "region": "북미·중남미", "signal_1": "지급 지연이 늘어나는 중(+6일)"}, {"buyer_id": "B057", "buyer_name": "Calant Projects Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 137350, "overdue_usd": 0, "pd_30d": 0.0055, "pd_bp": 55, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B058", "buyer_name": "Jemsolka Supply Sdn. Bhd.", "country": "말레이시아", "country_code": "MYS", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0053, "pd_bp": 53, "region": "동남아·남아", "signal_1": "최근 1년 분쟁 비율 29%"}, {"buyer_id": "B059", "buyer_name": "PT Sarida Sarana Industri", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 40560, "overdue_usd": 4980, "pd_30d": 0.4139, "pd_bp": 4139, "region": "동남아·남아", "signal_1": "지급 지연이 늘어나는 중(+36일)"}, {"buyer_id": "B060", "buyer_name": "PT Korida Instrumen Nusantara", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0034, "pd_bp": 34, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B061", "buyer_name": "Ulia Projects Pvt. Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B062", "buyer_name": "Galeth Instruments LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 35660, "overdue_usd": 18310, "pd_30d": 0.5549, "pd_bp": 5549, "region": "북미·중남미", "signal_1": "연체 금액 $18,310"}, {"buyer_id": "B063", "buyer_name": "Tianjin Corolin Outlets Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B064", "buyer_name": "Belost Trading Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 27216, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B065", "buyer_name": "Indavara Rural Water Programme PIU", "country": "인도", "country_code": "IND", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B066", "buyer_name": "Marano Home & Lab Stores FZE", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 80550, "overdue_usd": 10610, "pd_30d": 0.5416, "pd_bp": 5416, "region": "중동·아프리카", "signal_1": "최근 30일 부정적인 뉴스가 많음"}, {"buyer_id": "B067", "buyer_name": "Briano Instrumentação S.A.", "country": "브라질", "country_code": "BRA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B068", "buyer_name": "Belion Automation (Thailand) Co., Ltd.", "country": "태국", "country_code": "THA", "open_ar_usd": 118530, "overdue_usd": 0, "pd_30d": 0.0184, "pd_bp": 184, "region": "동남아·남아", "signal_1": "최근 6개월 결제의 86%가 늦음"}, {"buyer_id": "B069", "buyer_name": "Vasbrelko Machinery LLC", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B070", "buyer_name": "Tarolin Przemysł Sp. z o.o.", "country": "폴란드", "country_code": "POL", "open_ar_usd": 8413, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "중동부유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B071", "buyer_name": "Briost Engineering Co., Ltd.", "country": "대만", "country_code": "TWN", "open_ar_usd": 65000, "overdue_usd": 65000, "pd_30d": 0.0946, "pd_bp": 946, "region": "동아시아", "signal_1": "연체 금액 $65,000"}, {"buyer_id": "B072", "buyer_name": "Halano Handelsgesellschaft GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 9679, "overdue_usd": 0, "pd_30d": 0.013, "pd_bp": 130, "region": "서유럽", "signal_1": "지급 지연이 늘어나는 중(+16일)"}, {"buyer_id": "B073", "buyer_name": "Praix Industrial Ltda.", "country": "브라질", "country_code": "BRA", "open_ar_usd": 48270, "overdue_usd": 48270, "pd_30d": 0.3354, "pd_bp": 3354, "region": "북미·중남미", "signal_1": "연체 금액 $48,270"}, {"buyer_id": "B074", "buyer_name": "Corant Projects Sdn. Bhd.", "country": "말레이시아", "country_code": "MYS", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0067, "pd_bp": 67, "region": "동남아·남아", "signal_1": "최근 1년 평균 22일 늦게 지급"}, {"buyer_id": "B075", "buyer_name": "Tovera Messtechnik GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 5369, "overdue_usd": 5369, "pd_30d": 0.2615, "pd_bp": 2615, "region": "서유럽", "signal_1": "지급 지연이 늘어나는 중(+60일)"}, {"buyer_id": "B076", "buyer_name": "Dorura Handel Sp. z o.o.", "country": "폴란드", "country_code": "POL", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0062, "pd_bp": 62, "region": "중동부유럽", "signal_1": "최근 1년 분쟁 비율 75%"}, {"buyer_id": "B077", "buyer_name": "Briari Contracting JSC", "country": "베트남", "country_code": "VNM", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B078", "buyer_name": "Kalost Manufacturing Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 7882, "overdue_usd": 0, "pd_30d": 0.0088, "pd_bp": 88, "region": "동남아·남아", "signal_1": "최근 1년 평균 28일 늦게 지급"}, {"buyer_id": "B079", "buyer_name": "Nelera Kogyo Co., Ltd.", "country": "일본", "country_code": "JPN", "open_ar_usd": 43358, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B080", "buyer_name": "Lorida Shoji K.K.", "country": "일본", "country_code": "JPN", "open_ar_usd": 20034, "overdue_usd": 0, "pd_30d": 0.0062, "pd_bp": 62, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 43%"}, {"buyer_id": "B081", "buyer_name": "Marida Keisoku Co., Ltd.", "country": "일본", "country_code": "JPN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B082", "buyer_name": "Tesvirel Keisoku K.K.", "country": "일본", "country_code": "JPN", "open_ar_usd": 41640, "overdue_usd": 0, "pd_30d": 0.006, "pd_bp": 60, "region": "동아시아", "signal_1": "지급 지연이 늘어나는 중(+9일)"}, {"buyer_id": "B083", "buyer_name": "Oroari Industries LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 2200, "overdue_usd": 2200, "pd_30d": 0.0416, "pd_bp": 416, "region": "북미·중남미", "signal_1": "가장 오래된 미결이 305일째"}, {"buyer_id": "B084", "buyer_name": "Korari Handel Sp. z o.o.", "country": "폴란드", "country_code": "POL", "open_ar_usd": 39889, "overdue_usd": 0, "pd_30d": 0.0107, "pd_bp": 107, "region": "중동부유럽", "signal_1": "최근 1년 분쟁 비율 38%"}, {"buyer_id": "B085", "buyer_name": "Corida Trading LLC", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 211500, "overdue_usd": 40500, "pd_30d": 0.1734, "pd_bp": 1734, "region": "중동·아프리카", "signal_1": "연체 금액 $40,500"}, {"buyer_id": "B086", "buyer_name": "Oroasta Handelsgesellschaft AG", "country": "독일", "country_code": "DEU", "open_ar_usd": 188197, "overdue_usd": 0, "pd_30d": 0.0045, "pd_bp": 45, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B087", "buyer_name": "Yorura Outlets Corp.", "country": "대만", "country_code": "TWN", "open_ar_usd": 113072, "overdue_usd": 49855, "pd_30d": 0.202, "pd_bp": 2020, "region": "동아시아", "signal_1": "연체 금액 $49,855"}, {"buyer_id": "B088", "buyer_name": "Tareon Contracting LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B089", "buyer_name": "Morost Automation Ltd", "country": "나이지리아", "country_code": "NGA", "open_ar_usd": 760, "overdue_usd": 0, "pd_30d": 0.0034, "pd_bp": 34, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B090", "buyer_name": "Calova Automation Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 7550, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B091", "buyer_name": "Lorion Handel B.V.", "country": "네덜란드", "country_code": "NLD", "open_ar_usd": 4583, "overdue_usd": 0, "pd_30d": 0.0039, "pd_bp": 39, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B092", "buyer_name": "Eldolin Przemysł Sp. z o.o.", "country": "폴란드", "country_code": "POL", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "중동부유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B093", "buyer_name": "Orunde State Water Board", "country": "나이지리아", "country_code": "NGA", "open_ar_usd": 88060, "overdue_usd": 0, "pd_30d": 0.0127, "pd_bp": 127, "region": "중동·아프리카", "signal_1": "지급 지연이 늘어나는 중(+20일)"}, {"buyer_id": "B094", "buyer_name": "Korora Manufacturing Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 13030, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B095", "buyer_name": "Bexura Industries S.A.E.", "country": "이집트", "country_code": "EGY", "open_ar_usd": 9150, "overdue_usd": 0, "pd_30d": 0.0076, "pd_bp": 76, "region": "중동·아프리카", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B096", "buyer_name": "Marova Trading Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 25450, "overdue_usd": 0, "pd_30d": 0.0041, "pd_bp": 41, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B097", "buyer_name": "Tahrava Water Authority", "country": "사우디아라비아", "country_code": "SAU", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B098", "buyer_name": "Zenyn Outlets Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 70150, "overdue_usd": 0, "pd_30d": 0.0094, "pd_bp": 94, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B099", "buyer_name": "Helura Endüstriyel Ölçüm Ltd. Şti.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0029, "pd_bp": 29, "region": "중동부유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B100", "buyer_name": "Falella Manufacturing (Thailand) Co., Ltd.", "country": "태국", "country_code": "THA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B101", "buyer_name": "Goraro Engineering Pvt. Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 50800, "overdue_usd": 0, "pd_30d": 0.014, "pd_bp": 140, "region": "동남아·남아", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B102", "buyer_name": "Kalant Machinery plc", "country": "영국", "country_code": "GBR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0046, "pd_bp": 46, "region": "서유럽", "signal_1": "최근 1년 평균 44일 늦게 지급"}, {"buyer_id": "B103", "buyer_name": "Teveth Distribution Co.", "country": "사우디아라비아", "country_code": "SAU", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B104", "buyer_name": "Sarant Ingeniería S.A. de C.V.", "country": "멕시코", "country_code": "MEX", "open_ar_usd": 10190, "overdue_usd": 10190, "pd_30d": 0.4373, "pd_bp": 4373, "region": "북미·중남미", "signal_1": "연체 금액 $10,190"}, {"buyer_id": "B105", "buyer_name": "Zenano Shoji K.K.", "country": "일본", "country_code": "JPN", "open_ar_usd": 23400, "overdue_usd": 0, "pd_30d": 0.0107, "pd_bp": 107, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 56%"}, {"buyer_id": "B106", "buyer_name": "Ivoari Makina Ltd. Şti.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0035, "pd_bp": 35, "region": "중동부유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B107", "buyer_name": "Gemvelund Anlagenbau GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 35180, "overdue_usd": 0, "pd_30d": 0.0057, "pd_bp": 57, "region": "서유럽", "signal_1": "최근 1년 평균 24일 늦게 지급"}, {"buyer_id": "B108", "buyer_name": "Nelella Distribution JSC", "country": "베트남", "country_code": "VNM", "open_ar_usd": 98060, "overdue_usd": 0, "pd_30d": 0.0049, "pd_bp": 49, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B109", "buyer_name": "Ralova Home & Lab Stores Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B110", "buyer_name": "Dorova Trading Corp.", "country": "미국", "country_code": "USA", "open_ar_usd": 24020, "overdue_usd": 0, "pd_30d": 0.0071, "pd_bp": 71, "region": "북미·중남미", "signal_1": "최근 1년 평균 21일 늦게 지급"}, {"buyer_id": "B111", "buyer_name": "Kervuvar Retail Co., Ltd.", "country": "대만", "country_code": "TWN", "open_ar_usd": 32470, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B112", "buyer_name": "Morasta Industrial S.A. de C.V.", "country": "멕시코", "country_code": "MEX", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B113", "buyer_name": "Ralora Kogyo K.K.", "country": "일본", "country_code": "JPN", "open_ar_usd": 9015, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B114", "buyer_name": "Quinera Keisoku Co., Ltd.", "country": "일본", "country_code": "JPN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0039, "pd_bp": 39, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B115", "buyer_name": "Shenzhen Quinida Contracting Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 11608, "overdue_usd": 0, "pd_30d": 0.0042, "pd_bp": 42, "region": "동아시아", "signal_1": "지급 지연이 늘어나는 중(+4일)"}, {"buyer_id": "B116", "buyer_name": "Halera Instruments Ltd", "country": "영국", "country_code": "GBR", "open_ar_usd": 1590, "overdue_usd": 0, "pd_30d": 0.004, "pd_bp": 40, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B117", "buyer_name": "Shenzhen Velari Machinery Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 13050, "overdue_usd": 0, "pd_30d": 0.0046, "pd_bp": 46, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 25%"}, {"buyer_id": "B118", "buyer_name": "Tevura Automation Inc.", "country": "미국", "country_code": "USA", "open_ar_usd": 20060, "overdue_usd": 20060, "pd_30d": 0.7032, "pd_bp": 7032, "region": "북미·중남미", "signal_1": "지급 지연이 늘어나는 중(+30일)"}, {"buyer_id": "B119", "buyer_name": "Galost Automation Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 48780, "overdue_usd": 21910, "pd_30d": 0.3832, "pd_bp": 3832, "region": "동남아·남아", "signal_1": "연체 금액 $21,910"}, {"buyer_id": "B120", "buyer_name": "Oroora Sangyo K.K.", "country": "일본", "country_code": "JPN", "open_ar_usd": 11484, "overdue_usd": 0, "pd_30d": 0.0049, "pd_bp": 49, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 29%"}, {"buyer_id": "B121", "buyer_name": "Ulida Outlets Pvt. Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 92040, "overdue_usd": 0, "pd_30d": 0.0078, "pd_bp": 78, "region": "동남아·남아", "signal_1": "최근 1년 평균 35일 늦게 지급"}, {"buyer_id": "B122", "buyer_name": "Velova Keisoku K.K.", "country": "일본", "country_code": "JPN", "open_ar_usd": 13100, "overdue_usd": 0, "pd_30d": 0.0029, "pd_bp": 29, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B123", "buyer_name": "Goreth Inżynieria Sp. z o.o.", "country": "폴란드", "country_code": "POL", "open_ar_usd": 57171, "overdue_usd": 14638, "pd_30d": 0.1633, "pd_bp": 1633, "region": "중동부유럽", "signal_1": "지급 지연이 늘어나는 중(+27일)"}, {"buyer_id": "B124", "buyer_name": "Dongguan Wenura Automation Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 17166, "overdue_usd": 0, "pd_30d": 0.003, "pd_bp": 30, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B125", "buyer_name": "Zarant Instrumentación S.A. de C.V.", "country": "멕시코", "country_code": "MEX", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0034, "pd_bp": 34, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B126", "buyer_name": "Yoreth Manufacturing Ltd", "country": "영국", "country_code": "GBR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0037, "pd_bp": 37, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B127", "buyer_name": "Tevella Automation Co., Ltd.", "country": "베트남", "country_code": "VNM", "open_ar_usd": 80140, "overdue_usd": 0, "pd_30d": 0.0078, "pd_bp": 78, "region": "동남아·남아", "signal_1": "최근 1년 평균 20일 늦게 지급"}, {"buyer_id": "B128", "buyer_name": "Briella Manufacturing plc", "country": "영국", "country_code": "GBR", "open_ar_usd": 82360, "overdue_usd": 0, "pd_30d": 0.0043, "pd_bp": 43, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B129", "buyer_name": "Xiamen Xanyn Trading Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0078, "pd_bp": 78, "region": "동아시아", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B130", "buyer_name": "Marasta Ticaret Ltd. Şti.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0035, "pd_bp": 35, "region": "중동부유럽", "signal_1": "최근 30일 부정적인 뉴스가 많음"}, {"buyer_id": "B131", "buyer_name": "Tarera Automation Nigeria Ltd", "country": "나이지리아", "country_code": "NGA", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0032, "pd_bp": 32, "region": "중동·아프리카", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B132", "buyer_name": "PT Quineon Instrumen Nusantara", "country": "인도네시아", "country_code": "IDN", "open_ar_usd": 19970, "overdue_usd": 0, "pd_30d": 0.0049, "pd_bp": 49, "region": "동남아·남아", "signal_1": "최근 1년 분쟁 비율 29%"}, {"buyer_id": "B133", "buyer_name": "Oroyn Distribution LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 16360, "overdue_usd": 0, "pd_30d": 0.0044, "pd_bp": 44, "region": "북미·중남미", "signal_1": "최근 1년 분쟁 비율 25%"}, {"buyer_id": "B134", "buyer_name": "Camolin Instrumentación S.A. de C.V.", "country": "멕시코", "country_code": "MEX", "open_ar_usd": 93460, "overdue_usd": 59200, "pd_30d": 0.7092, "pd_bp": 7092, "region": "북미·중남미", "signal_1": "연체 금액 $59,200"}, {"buyer_id": "B135", "buyer_name": "Zarix Ticaret Ltd. Şti.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 5520, "overdue_usd": 0, "pd_30d": 0.0108, "pd_bp": 108, "region": "중동부유럽", "signal_1": "지급 지연이 늘어나는 중(+6일)"}, {"buyer_id": "B136", "buyer_name": "Xanora Industrietechnik GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0062, "pd_bp": 62, "region": "서유럽", "signal_1": "최근 1년 분쟁 비율 50%"}, {"buyer_id": "B137", "buyer_name": "Ivoion Distribution LLC", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.007, "pd_bp": 70, "region": "중동·아프리카", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B138", "buyer_name": "Shenzhen Gulvresko Contracting Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 8911, "overdue_usd": 0, "pd_30d": 0.0047, "pd_bp": 47, "region": "동아시아", "signal_1": "최근 1년 분쟁 비율 29%"}, {"buyer_id": "B139", "buyer_name": "Varant Handelsgesellschaft AG", "country": "독일", "country_code": "DEU", "open_ar_usd": 43012, "overdue_usd": 0, "pd_30d": 0.0044, "pd_bp": 44, "region": "서유럽", "signal_1": "최근 1년 분쟁 비율 25%"}, {"buyer_id": "B140", "buyer_name": "Kalora Machinery LLC", "country": "미국", "country_code": "USA", "open_ar_usd": 139350, "overdue_usd": 23290, "pd_30d": 0.2623, "pd_bp": 2623, "region": "북미·중남미", "signal_1": "연체 금액 $23,290"}, {"buyer_id": "B141", "buyer_name": "Briera Messtechnik GmbH", "country": "독일", "country_code": "DEU", "open_ar_usd": 37324, "overdue_usd": 0, "pd_30d": 0.0033, "pd_bp": 33, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B142", "buyer_name": "Peleth Instruments Ltd.", "country": "인도", "country_code": "IND", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0051, "pd_bp": 51, "region": "동남아·남아", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B143", "buyer_name": "Nelost Industries Sdn. Bhd.", "country": "말레이시아", "country_code": "MYS", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0046, "pd_bp": 46, "region": "동남아·남아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B144", "buyer_name": "Camost Ticaret Ltd. Şti.", "country": "튀르키예", "country_code": "TUR", "open_ar_usd": 25040, "overdue_usd": 1840, "pd_30d": 0.0598, "pd_bp": 598, "region": "중동부유럽", "signal_1": "최근 6개월 결제의 100%가 늦음"}, {"buyer_id": "B145", "buyer_name": "Varano Home & Lab Stores plc", "country": "영국", "country_code": "GBR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0069, "pd_bp": 69, "region": "서유럽", "signal_1": "최근 6개월 결제의 67%가 늦음"}, {"buyer_id": "B146", "buyer_name": "Ivoost Industrial Ltda.", "country": "브라질", "country_code": "BRA", "open_ar_usd": 8570, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "북미·중남미", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B147", "buyer_name": "Falia Home & Lab Stores (Thailand) Co., Ltd.", "country": "태국", "country_code": "THA", "open_ar_usd": 33520, "overdue_usd": 33520, "pd_30d": 0.063, "pd_bp": 630, "region": "동남아·남아", "signal_1": "가장 오래된 미결이 381일째"}, {"buyer_id": "B148", "buyer_name": "Rovella Water Services FZE", "country": "아랍에미리트", "country_code": "ARE", "open_ar_usd": 88190, "overdue_usd": 0, "pd_30d": 0.0096, "pd_bp": 96, "region": "중동·아프리카", "signal_1": "최근 1년 분쟁 비율 32%"}, {"buyer_id": "B149", "buyer_name": "Changzhou Briasta Distribution Co., Ltd.", "country": "중국", "country_code": "CHN", "open_ar_usd": 10966, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "동아시아", "signal_1": "눈에 띄는 위험 신호 없음"}, {"buyer_id": "B150", "buyer_name": "Yorova Machinery plc", "country": "영국", "country_code": "GBR", "open_ar_usd": 0, "overdue_usd": 0, "pd_30d": 0.0031, "pd_bp": 31, "region": "서유럽", "signal_1": "눈에 띄는 위험 신호 없음"}], "start": 17}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('board-data').textContent);
+  var rows = D.rows, START = D.start;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+  function pct(p) { return (p * 100).toFixed(1) + '%'; }
+  function signed(n, isMoney) {
+    var s = n < 0 ? '−' : '+', a = Math.abs(n);
+    return s + (isMoney ? money(a) : a + '곳');
+  }
+  // 등급 규칙(C부터 검사) — pd(만분율 정수) × k ≥ 선(%) × 100
+  function gradeOf(bp, line) { var t = line * 100;
+    return bp >= t ? 'C' : bp * 2 >= t ? 'B' : bp * 4 >= t ? 'A' : 'S'; }
+  function summary(line) {
+    var s = { n: {S:0,A:0,B:0,C:0}, ar: {S:0,A:0,B:0,C:0}, total: 0 };
+    rows.forEach(function (r) { var g = gradeOf(r.pd_bp, line); r.g = g;
+      s.n[g]++; s.ar[g] += r.open_ar_usd; s.total += r.open_ar_usd; });
+    return s;
+  }
+  var base = summary(START);
+
+  // 숫자가 칸보다 길면 한 단계씩 줄임(fs-2xl → fs-xl → fs-lg).
+  // KPI 네 숫자는 같은 크기로 — 가장 긴 숫자가 칸에 들어가는 단계로 맞춤
+  var STEPS = ['var(--fs-2xl)', 'var(--fs-xl)', 'var(--fs-lg)'];
+  function fit() {
+    var els = document.querySelectorAll('.kpi .val');
+    var i = window.matchMedia('(max-width: 720px)').matches ? 1 : 0;
+    for (; i < STEPS.length; i++) {
+      var ok = true;
+      els.forEach(function (el) { el.style.fontSize = STEPS[i]; if (el.scrollWidth > el.clientWidth) ok = false; });
+      if (ok) break;
+    }
+  }
+
+  var top10 = rows.slice().sort(function (a, b) { return b.pd_bp - a.pd_bp || (a.buyer_id < b.buyer_id ? -1 : 1); }).slice(0, 10);
+  var regions = {};
+  rows.forEach(function (r) { regions[r.region] = (regions[r.region] || 0) + r.open_ar_usd; });
+  var regOrder = Object.keys(regions).sort(function (a, b) { return regions[b] - regions[a]; });
+  var regMax = regions[regOrder[0]];
+
+  function render() {
+    var line = +$('line').value, s = summary(line);
+    $('lineOut').textContent = line + '%';
+    // 2. KPI
+    $('k-c-n').textContent = s.n.C + '곳';
+    $('k-c-ar').textContent = money(s.ar.C);
+    $('k-c-share').textContent = '전체의 ' + (s.ar.C / s.total * 100).toFixed(1) + '%';
+    // 3. 등급 분포
+    var bar = '', chips = '';
+    ['S', 'A', 'B', 'C'].forEach(function (g) {
+      if (s.n[g]) bar += '<div class="seg g-' + g + '" style="flex:' + s.n[g] + ' 1 0" title="' + g + ' ' + s.n[g] + '곳">' +
+        (s.n[g] / rows.length >= 0.06 ? g + ' ' + s.n[g] : '') + '</div>';
+      chips += '<span class="chip"><span class="tag g-' + g + '">' + g + '</span><span class="num">' + s.n[g] +
+        '곳 · ' + money(s.ar[g]) + '</span></span>';
+    });
+    $('gbar').innerHTML = bar; $('gchips').innerHTML = chips;
+    $('gbar').setAttribute('aria-label', '등급 분포: ' + ['S','A','B','C'].map(function (g) { return g + ' ' + s.n[g] + '곳'; }).join(', '));
+    // 4. 처음 17%와 견준 차이
+    $('delta').innerHTML = '처음 ' + START + '%보다 C등급 <b class="num">' + signed(s.n.C - base.n.C) + ' · ' +
+      signed(s.ar.C - base.ar.C, true) + '</b>';
+    // 5. 위험 상위 10
+    var tr = '', cards = '';
+    top10.forEach(function (r) {
+      var tag = '<span class="tag g-' + r.g + '">' + r.g + '</span>';
+      tr += '<tr><td>' + esc(r.buyer_name) + '</td><td>' + esc(r.country) + '</td><td>' + tag + '</td>' +
+        '<td class="r num">' + pct(r.pd_30d) + '</td><td class="r num">' + money(r.open_ar_usd) + '</td>' +
+        '<td class="r num">' + money(r.overdue_usd) + '</td><td class="sig">' + esc(r.signal_1) + '</td></tr>';
+      cards += '<div class="bc"><div class="top"><span class="name">' + esc(r.buyer_name) + '</span><span class="num">' +
+        tag + ' ' + pct(r.pd_30d) + '</span></div><div class="meta"><span>' + esc(r.country) + '</span><span class="num">채권 ' +
+        money(r.open_ar_usd) + ' · 연체 ' + money(r.overdue_usd) + '</span></div><div class="sig">' + esc(r.signal_1) + '</div></div>';
+    });
+    $('top-body').innerHTML = tr; $('top-cards').innerHTML = cards;
+    // 6. 지역별 채권
+    var rg = '';
+    regOrder.forEach(function (k) {
+      var c = 0; rows.forEach(function (r) { if (r.region === k && r.g === 'C') c += r.open_ar_usd; });
+      rg += '<div class="reg"><span class="rn">' + esc(k) + '</span><div class="track"><div class="tot" style="width:' +
+        (regions[k] / regMax * 100).toFixed(1) + '%"><div class="cpart" style="width:' + (regions[k] ? c / regions[k] * 100 : 0).toFixed(1) +
+        '%"></div></div></div><span class="amt num">' + money(regions[k]) + '<span>C ' + money(c) + '</span></span></div>';
+    });
+    $('regions').innerHTML = rg;
+    fit();
+  }
+  $('line').addEventListener('input', render);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  render();
+})();
+</script>
+</body></html>
